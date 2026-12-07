@@ -1,0 +1,14 @@
+# User unit: forward a remote NUT host's loopback-only upsd to localhost:3493.
+# Not needed when nups runs on the NUT host itself (then remove Wants= from nups.service).
+[Unit]
+Description=SSH tunnel to remote NUT upsd
+After=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/ssh -N -o ControlPath=none -o ControlMaster=no -o BatchMode=yes -o ExitOnForwardFailure=yes -o ServerAliveInterval=15 -o ServerAliveCountMax=3 -L 127.0.0.1:3493:127.0.0.1:3493 nut-host
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=default.target

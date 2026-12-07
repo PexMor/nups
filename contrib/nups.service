@@ -1,0 +1,20 @@
+# User unit. Install to ~/.config/systemd/user/nups.service (make install), then:
+#   systemctl --user daemon-reload && systemctl --user enable --now nups
+# Runs after boot without a login if lingering is on: loginctl enable-linger $USER
+[Unit]
+Description=nups - UPS web monitor (NUT)
+After=network-online.target nups-tunnel.service
+Wants=nups-tunnel.service
+
+[Service]
+Type=simple
+ExecStart=%h/.local/bin/nups
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ReadWritePaths=%h/.config/nups %h/.local/share/nups
+
+[Install]
+WantedBy=default.target

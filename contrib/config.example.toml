@@ -1,0 +1,29 @@
+# nups configuration.
+# Install: mkdir -p ~/.config/nups && install -m 600 contrib/config.example.toml ~/.config/nups/config.toml
+# Precedence: command-line flag > environment (NUPS_*, NUT_*) > this file > built-in default.
+# This file can hold the NUT password: nups tightens it to 0600 if it is more open.
+
+# Where the web UI listens.
+listen = "127.0.0.1:8421"
+
+# NUT server and UPS name (see `upsc -l`). For a remote NUT host, tunnel its upsd
+# (contrib/nups-tunnel.service) and keep 127.0.0.1:3493 here.
+nut_addr = "127.0.0.1:3493"
+ups      = "ups"
+
+# NUT account allowed to run battery tests (upsd.users: instcmds = test.battery.start.quick, ...).
+# Leave both empty for a read-only dashboard; the test buttons stay disabled.
+nut_user     = ""
+nut_password = ""
+
+# Bearer token the browser must send to start/abort a test. Optional here:
+# if unset, nups uses ~/.config/nups/token.txt and generates it (0600) when missing.
+# token = ""
+
+# Refuse to start a test below this battery charge (deep test: at least 95).
+min_charge = 80
+
+# Defaults shown; uncomment to override.
+# db         = "~/.local/share/nups/nups.db"
+# static_dir = "~/.local/share/nups/web"
+# mock       = false      # simulated UPS, no NUT needed

@@ -1,0 +1,11 @@
+node_modules/
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/versions
+dist/
+*.local
+.env
+.env.*
+!.env.example
+.DS_Store
